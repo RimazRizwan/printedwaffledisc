@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waffle Disk Co. — Custom Branded Waffle Discs</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8860A;
+    --gold-light: #F0B429;
+    --cream: #FBF5E6;
+    --dark: #1A1008;
+    --brown: #3D1F00;
+    --mid: #7A4A1E;
+    --text: #2C1A08;
+    --grid-color: rgba(200,134,10,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(251,245,230,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,134,10,0.2);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--brown);
+  }
+  .nav-logo span { color: var(--gold); }
+  nav ul { list-style: none; display: flex; gap: 36px; }
+  nav ul a {
+    text-decoration: none; color: var(--mid);
+    font-size: 13px; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  nav ul a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: #fff !important;
+    padding: 10px 22px; border-radius: 4px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--brown) !important; color: #fff !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 48px 80px;
+    gap: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .hero-text { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 8vw, 110px);
+    line-height: 0.95;
+    color: var(--brown);
+    margin-bottom: 28px;
+  }
+  h1 span { color: var(--gold); }
+  .hero-sub {
+    font-size: 18px; line-height: 1.7; color: var(--mid);
+    max-width: 420px; margin-bottom: 40px; font-weight: 300;
+  }
+  .hero-badges {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .badge {
+    background: var(--brown); color: var(--gold-light);
+    padding: 8px 16px; border-radius: 2px;
+    font-size: 12px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .badge.outline {
+    background: transparent; border: 1.5px solid var(--gold);
+    color: var(--gold);
+  }
+  .hero-cta {
+    display: flex; gap: 16px; align-items: center;
+  }
+  .btn-primary {
+    background: var(--gold); color: #fff;
+    padding: 16px 36px; border-radius: 4px;
+    font-size: 14px; font-weight: 700; letter-spacing: 1px;
+    text-decoration: none; text-transform: uppercase;
+    transition: all .25s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--brown); transform: translateY(-2px); }
+  .btn-outline {
+    border: 2px solid var(--brown); color: var(--brown);
+    padding: 14px 34px; border-radius: 4px;
+    font-size: 14px; font-weight: 600; letter-spacing: 1px;
+    text-decoration: none; text-transform: uppercase;
+    transition: all .25s;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--brown); color: #fff; }
+
+  /* waffle SVG hero visual */
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .waffle-hero-wrap {
+    position: relative;
+    width: 420px; height: 420px;
+  }
+  .waffle-hero-wrap svg {
+    width: 100%; height: 100%;
+    filter: drop-shadow(0 24px 60px rgba(61,31,0,0.25));
+  }
+  .rotating-text {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 380px; height: 380px;
+    animation: spin 20s linear infinite;
+  }
+  @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 100px 48px; }
+  .section-label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 16px;
+  }
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 5vw, 68px);
+    color: var(--brown);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  h2 span { color: var(--gold); }
+
+  /* ── HOW IT WORKS ── */
+  .how { background: var(--brown); color: var(--cream); }
+  .how .section-label { color: var(--gold-light); }
+  .how h2 { color: var(--cream); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .step {
+    background: rgba(255,255,255,0.04);
+    padding: 40px 30px;
+    position: relative;
+  }
+  .step:hover { background: rgba(200,134,10,0.15); }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: rgba(200,134,10,0.2);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .step h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px; color: var(--gold-light);
+    letter-spacing: 1px; margin-bottom: 12px;
+  }
+  .step p { font-size: 14px; line-height: 1.7; color: rgba(251,245,230,0.7); }
+
+  /* ── DEMO ── */
+  .demo-section { background: var(--cream); }
+  .demo-inner {
+    max-width: 900px; margin: 0 auto;
+    text-align: center;
+  }
+  .demo-inner p {
+    font-size: 17px; color: var(--mid);
+    max-width: 520px; margin: 0 auto 48px;
+    line-height: 1.7;
+  }
+  .demo-box {
+    background: #fff;
+    border: 1.5px solid rgba(200,134,10,0.2);
+    border-radius: 8px;
+    padding: 48px;
+    box-shadow: 0 8px 40px rgba(61,31,0,0.08);
+  }
+  .upload-zone {
+    border: 2px dashed rgba(200,134,10,0.4);
+    border-radius: 6px;
+    padding: 48px;
+    cursor: pointer;
+    transition: all .2s;
+    position: relative;
+  }
+  .upload-zone:hover, .upload-zone.dragover {
+    border-color: var(--gold);
+    background: rgba(200,134,10,0.04);
+  }
+  .upload-zone input[type=file] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+  .upload-icon {
+    font-size: 48px; margin-bottom: 16px;
+  }
+  .upload-zone h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; color: var(--brown);
+    letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .upload-zone p { font-size: 14px; color: var(--mid); }
+
+  .demo-result {
+    display: none;
+    margin-top: 40px;
+    text-align: center;
+  }
+  .demo-result.visible { display: block; }
+  .demo-canvases {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 24px;
+  }
+  .canvas-wrap {
+    position: relative;
+  }
+  .canvas-label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 12px;
+  }
+  canvas {
+    width: 100%; border-radius: 50%;
+    border: 3px solid rgba(200,134,10,0.3);
+    display: block;
+    box-shadow: 0 8px 30px rgba(61,31,0,0.15);
+  }
+  .demo-note {
+    font-size: 13px; color: var(--mid); font-style: italic; margin-top: 16px;
+  }
+  .demo-loading {
+    display: none;
+    padding: 40px;
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+  .demo-loading.visible { display: block; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .demo-loading span { animation: pulse 1.2s ease-in-out infinite; }
+
+  /* ── PRICING ── */
+  .pricing { background: var(--dark); }
+  .pricing .section-label { color: var(--gold-light); }
+  .pricing h2 { color: var(--cream); }
+  .pricing-intro {
+    font-size: 16px; color: rgba(251,245,230,0.6);
+    max-width: 500px; line-height: 1.7; margin-bottom: 60px;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .price-card {
+    background: rgba(255,255,255,0.04);
+    padding: 48px 36px;
+    position: relative;
+    transition: background .2s;
+  }
+  .price-card:hover { background: rgba(200,134,10,0.1); }
+  .price-card.featured {
+    background: var(--gold);
+    transform: scaleY(1.02);
+  }
+  .price-card.featured:hover { background: #b57508; }
+  .price-tier {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px; letter-spacing: 3px;
+    color: rgba(251,245,230,0.5);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .price-card.featured .price-tier { color: rgba(255,255,255,0.7); }
+  .price-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; color: var(--cream);
+    margin-bottom: 24px; letter-spacing: 1px;
+  }
+  .price-card.featured .price-name { color: #fff; }
+  .price-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px; line-height: 1;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+  }
+  .price-card.featured .price-amount { color: #fff; }
+  .price-per { font-size: 13px; color: rgba(251,245,230,0.5); margin-bottom: 32px; }
+  .price-card.featured .price-per { color: rgba(255,255,255,0.7); }
+  .price-features { list-style: none; margin-bottom: 40px; }
+  .price-features li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    font-size: 14px;
+    color: rgba(251,245,230,0.7);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .price-card.featured .price-features li {
+    border-bottom-color: rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+  }
+  .price-features li::before {
+    content: '✓';
+    color: var(--gold-light);
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .price-card.featured .price-features li::before { color: #fff; }
+  .price-cta {
+    display: block; text-align: center;
+    padding: 14px; border-radius: 4px;
+    font-size: 13px; font-weight: 700; letter-spacing: 1px;
+    text-decoration: none; text-transform: uppercase;
+    transition: all .2s;
+    background: rgba(255,255,255,0.1);
+    color: var(--cream);
+    border: 1.5px solid rgba(255,255,255,0.15);
+  }
+  .price-cta:hover { background: rgba(255,255,255,0.2); }
+  .price-card.featured .price-cta {
+    background: var(--dark); color: var(--gold-light);
+    border-color: transparent;
+  }
+  .price-card.featured .price-cta:hover { background: var(--brown); }
+
+  .pricing-notice {
+    margin-top: 40px;
+    padding: 24px 32px;
+    background: rgba(200,134,10,0.1);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+    display: flex; gap: 20px; align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .notice-item {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .notice-icon { font-size: 20px; }
+  .notice-text { font-size: 14px; color: rgba(251,245,230,0.8); }
+  .notice-text strong { color: var(--gold-light); }
+
+  /* ── ABOUT / WHY ── */
+  .why { background: var(--cream); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+  .why-points { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .why-point {
+    padding: 28px;
+    background: #fff;
+    border-radius: 4px;
+    border: 1px solid rgba(200,134,10,0.12);
+    transition: all .2s;
+  }
+  .why-point:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 20px rgba(200,134,10,0.12);
+    transform: translateY(-3px);
+  }
+  .why-icon { font-size: 32px; margin-bottom: 12px; }
+  .why-point h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; color: var(--brown);
+    letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .why-point p { font-size: 14px; color: var(--mid); line-height: 1.6; }
+  .why-visual {
+    position: relative;
+  }
+  .waffle-grid-display {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 8px;
+  }
+  .waffle-mini {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--brown);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 16px rgba(61,31,0,0.2);
+    transition: transform .2s;
+    cursor: default;
+  }
+  .waffle-mini:hover { transform: scale(1.08); }
+  .waffle-mini:nth-child(2) { background: var(--gold); margin-top: 20px; }
+  .waffle-mini:nth-child(4) { background: var(--mid); margin-top: -20px; }
+  .waffle-mini:nth-child(6) { background: var(--gold); margin-top: 10px; }
+
+  /* ── ORDER / CONTACT ── */
+  .order { background: var(--brown); }
+  .order .section-label { color: var(--gold-light); }
+  .order h2 { color: var(--cream); }
+  .order-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+    align-items: start;
+  }
+  .order-info p {
+    font-size: 16px; color: rgba(251,245,230,0.7);
+    line-height: 1.8; margin-bottom: 32px;
+  }
+  .info-items { display: flex; flex-direction: column; gap: 16px; }
+  .info-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 4px;
+    border-left: 3px solid var(--gold);
+  }
+  .info-item-icon { font-size: 22px; }
+  .info-item-text h4 {
+    font-size: 13px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--gold-light);
+    margin-bottom: 4px;
+  }
+  .info-item-text p {
+    font-size: 14px; color: rgba(251,245,230,0.7);
+    margin-bottom: 0; line-height: 1.5;
+  }
+
+  /* order form */
+  .order-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold-light); font-weight: 600;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 14px 16px;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    transition: border .2s;
+    outline: none;
+    width: 100%;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    background: rgba(200,134,10,0.08);
+  }
+  .form-group select option { background: var(--brown); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(251,245,230,0.3); }
+
+  .file-upload-input {
+    background: rgba(200,134,10,0.08) !important;
+    border: 1.5px dashed rgba(200,134,10,0.4) !important;
+    padding: 20px 16px !important;
+    cursor: pointer;
+  }
+  .file-upload-input:hover { border-color: var(--gold) !important; }
+  .submit-btn {
+    background: var(--gold);
+    color: #fff;
+    border: none;
+    padding: 18px;
+    border-radius: 4px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all .25s;
+    margin-top: 8px;
+  }
+  .submit-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 60px 48px 32px;
+    border-top: 1px solid rgba(200,134,10,0.2);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 48px;
+  }
+  .footer-brand .nav-logo { font-size: 32px; margin-bottom: 16px; display: block; }
+  .footer-brand p {
+    font-size: 14px; color: rgba(251,245,230,0.5);
+    line-height: 1.7; max-width: 280px;
+  }
+  .footer-col h4 {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col ul a {
+    text-decoration: none; font-size: 14px;
+    color: rgba(251,245,230,0.5);
+    transition: color .2s;
+  }
+  .footer-col ul a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 13px; color: rgba(251,245,230,0.3); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    nav ul { display: none; }
+    section { padding: 72px 24px; }
+    .hero { grid-template-columns: 1fr; padding: 120px 24px 60px; }
+    .hero-visual { order: -1; }
+    .waffle-hero-wrap { width: 280px; height: 280px; }
+    .rotating-text { width: 260px; height: 260px; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .price-card.featured { transform: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .order-grid { grid-template-columns: 1fr; }
+    .demo-canvases { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Waffle<span>Disk</span> Co.</div>
+  <ul>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#demo">Demo</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#order" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Custom Branded Food Products</div>
+    <h1>Your Logo.<br><span>On A</span><br>Waffle.</h1>
+    <p class="hero-sub">Impress guests, elevate your brand, and make every bite unforgettable. We press your logo directly onto crispy, artisan waffle discs — perfect for cafes, events, and hospitality.</p>
+    <div class="hero-badges">
+      <div class="badge">Min. 100 pcs</div>
+      <div class="badge">10-Day Turnaround</div>
+      <div class="badge outline">Wholesale & Retail</div>
+    </div>
+    <div class="hero-cta">
+      <a href="#demo" class="btn-primary">Try the Demo</a>
+      <a href="#pricing" class="btn-outline">View Pricing</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="waffle-hero-wrap">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="circle-clip">
+            <circle cx="200" cy="200" r="185"/>
+          </clipPath>
+          <radialGradient id="waffle-grad" cx="38%" cy="32%" r="70%">
+            <stop offset="0%" stop-color="#F5E8C8"/>
+            <stop offset="55%" stop-color="#E8D5A0"/>
+            <stop offset="100%" stop-color="#C9A96E"/>
+          </radialGradient>
+          <radialGradient id="logo-area-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#D4A96A"/>
+            <stop offset="100%" stop-color="#B8893C"/>
+          </radialGradient>
+        </defs>
+        <!-- outer shadow ring -->
+        <circle cx="200" cy="200" r="192" fill="rgba(150,100,30,0.25)"/>
+        <!-- base circle — cream/natural waffle colour -->
+        <circle cx="200" cy="200" r="185" fill="url(#waffle-grad)"/>
+        <!-- waffle grid grooves — darker warm brown lines -->
+        <g clip-path="url(#circle-clip)">
+          <!-- shadow grooves (slightly darker) -->
+          <g opacity="0.22" stroke="#7A5020" stroke-width="2">
+            <line x1="15" y1="50" x2="385" y2="50"/><line x1="15" y1="80" x2="385" y2="80"/>
+            <line x1="15" y1="110" x2="385" y2="110"/><line x1="15" y1="140" x2="385" y2="140"/>
+            <line x1="15" y1="170" x2="385" y2="170"/><line x1="15" y1="200" x2="385" y2="200"/>
+            <line x1="15" y1="230" x2="385" y2="230"/><line x1="15" y1="260" x2="385" y2="260"/>
+            <line x1="15" y1="290" x2="385" y2="290"/><line x1="15" y1="320" x2="385" y2="320"/>
+            <line x1="15" y1="350" x2="385" y2="350"/>
+            <line x1="50" y1="15" x2="50" y2="385"/><line x1="80" y1="15" x2="80" y2="385"/>
+            <line x1="110" y1="15" x2="110" y2="385"/><line x1="140" y1="15" x2="140" y2="385"/>
+            <line x1="170" y1="15" x2="170" y2="385"/><line x1="200" y1="15" x2="200" y2="385"/>
+            <line x1="230" y1="15" x2="230" y2="385"/><line x1="260" y1="15" x2="260" y2="385"/>
+            <line x1="290" y1="15" x2="290" y2="385"/><line x1="320" y1="15" x2="320" y2="385"/>
+            <line x1="350" y1="15" x2="350" y2="385"/>
+          </g>
+          <!-- highlight edges (top-left of each groove ridge) -->
+          <g opacity="0.18" stroke="#FFF8E7" stroke-width="1">
+            <line x1="15" y1="48" x2="385" y2="48"/><line x1="15" y1="78" x2="385" y2="78"/>
+            <line x1="15" y1="108" x2="385" y2="108"/><line x1="15" y1="138" x2="385" y2="138"/>
+            <line x1="15" y1="168" x2="385" y2="168"/><line x1="15" y1="198" x2="385" y2="198"/>
+            <line x1="15" y1="228" x2="385" y2="228"/><line x1="15" y1="258" x2="385" y2="258"/>
+            <line x1="15" y1="288" x2="385" y2="288"/><line x1="15" y1="318" x2="385" y2="318"/>
+            <line x1="48" y1="15" x2="48" y2="385"/><line x1="78" y1="15" x2="78" y2="385"/>
+            <line x1="108" y1="15" x2="108" y2="385"/><line x1="138" y1="15" x2="138" y2="385"/>
+            <line x1="168" y1="15" x2="168" y2="385"/><line x1="198" y1="15" x2="198" y2="385"/>
+            <line x1="228" y1="15" x2="228" y2="385"/><line x1="258" y1="15" x2="258" y2="385"/>
+            <line x1="288" y1="15" x2="288" y2="385"/><line x1="318" y1="15" x2="318" y2="385"/>
+          </g>
+        </g>
+        <!-- logo area — warm light brown, not too dark -->
+        <circle cx="200" cy="200" r="92" fill="url(#logo-area-grad)" opacity="0.75"/>
+        <text x="200" y="193" text-anchor="middle" fill="rgba(255,245,220,0.85)" font-family="Bebas Neue,sans-serif" font-size="16" letter-spacing="2">YOUR</text>
+        <text x="200" y="215" text-anchor="middle" fill="rgba(255,245,220,0.85)" font-family="Bebas Neue,sans-serif" font-size="16" letter-spacing="2">LOGO</text>
+        <text x="200" y="237" text-anchor="middle" fill="rgba(255,245,220,0.85)" font-family="Bebas Neue,sans-serif" font-size="16" letter-spacing="2">HERE</text>
+        <!-- sheen overlay -->
+        <ellipse cx="155" cy="130" rx="70" ry="45" fill="rgba(255,255,255,0.1)" clip-path="url(#circle-clip)"/>
+        <!-- rim -->
+        <circle cx="200" cy="200" r="185" fill="none" stroke="rgba(160,110,40,0.5)" stroke-width="4"/>
+        <circle cx="200" cy="200" r="180" fill="none" stroke="rgba(255,240,190,0.3)" stroke-width="1.5"/>
+      </svg>
+      <!-- rotating ring text -->
+      <svg class="rotating-text" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="circle-path" d="M 190,190 m -160,0 a 160,160 0 1,1 320,0 a 160,160 0 1,1 -320,0"/>
+        </defs>
+        <text font-size="12.5" fill="rgba(200,134,10,0.5)" font-family="DM Sans,sans-serif" font-weight="600" letter-spacing="3">
+          <textPath href="#circle-path">
+            CUSTOM WAFFLE DISCS · BRANDED FOR YOUR BUSINESS · MINIMUM 100 PIECES · 10 DAY TURNAROUND · 
+          </textPath>
+        </text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-label">Process</div>
+  <h2>How It <span>Works</span></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Submit Your Logo</h3>
+      <p>Upload your high-resolution logo — PNG, SVG, or AI file. We accept full colour, black & white, and custom artwork.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>We Prep the Plate</h3>
+      <p>Our team converts your logo into a precision press plate, optimised for crispy waffle texture and clean embossing.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Production Run</h3>
+      <p>Each waffle disc is freshly pressed with your logo in bold relief. Minimum 100 pcs per order, dispatched within 10 days.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3>Delivered to You</h3>
+      <p>Packaged, sealed, and shipped directly to your venue or warehouse. Wholesale and retail orders both welcome.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="demo-section" id="demo">
+  <div class="demo-inner">
+    <div class="section-label">Live Preview</div>
+    <h2>See Your <span>Logo</span> On A Waffle</h2>
+    <p>Upload your logo and instantly see how it will look pressed onto a waffle disc — rendered in authentic black & white emboss style.</p>
+    <div class="demo-box">
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" accept="image/*" id="logoUpload">
+        <div class="upload-icon">🧇</div>
+        <h3>Drop Your Logo Here</h3>
+        <p>PNG, JPG, SVG — up to 10MB</p>
+      </div>
+      <div class="demo-loading" id="demoLoading">
+        <span>Pressing your logo onto the waffle...</span>
+      </div>
+      <div class="demo-result" id="demoResult">
+        <div class="demo-canvases">
+          <div class="canvas-wrap">
+            <div class="canvas-label">Your Original Logo</div>
+            <canvas id="originalCanvas" width="400" height="400"></canvas>
+          </div>
+          <div class="canvas-wrap">
+            <div class="canvas-label">Waffle Disc Preview</div>
+            <canvas id="waffleCanvas" width="400" height="400"></canvas>
+          </div>
+        </div>
+        <p class="demo-note">* This is a digital simulation. Final disc emboss depth and appearance may vary slightly based on logo complexity.</p>
+        <a href="#order" class="btn-primary" style="margin-top: 24px; display: inline-block;">Order Now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-label">Pricing</div>
+  <h2>Simple <span>Pricing</span></h2>
+  <p class="pricing-intro">Whether you're a small café or a large hospitality group, we have a tier that fits. All prices are per disc, inclusive of custom pressing.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-tier">Retail</div>
+      <div class="price-name">Starter Pack</div>
+      <div class="price-amount">$2.80</div>
+      <div class="price-per">per disc · 100–499 pcs</div>
+      <ul class="price-features">
+        <li>Minimum 100 discs</li>
+        <li>1 logo design</li>
+        <li>Standard packaging</li>
+        <li>10-day production</li>
+        <li>Email support</li>
+      </ul>
+      <a href="#order" class="price-cta">Get a Quote</a>
+    </div>
+    <div class="price-card featured">
+      <div class="price-tier">Most Popular</div>
+      <div class="price-name">Business Pack</div>
+      <div class="price-amount">$2.10</div>
+      <div class="price-per">per disc · 500–1999 pcs</div>
+      <ul class="price-features">
+        <li>Minimum 500 discs</li>
+        <li>Up to 2 logo designs</li>
+        <li>Branded packaging option</li>
+        <li>10-day production</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="#order" class="price-cta">Get a Quote</a>
+    </div>
+    <div class="price-card">
+      <div class="price-tier">Wholesale</div>
+      <div class="price-name">Trade Pack</div>
+      <div class="price-amount">$1.50</div>
+      <div class="price-per">per disc · 2000+ pcs</div>
+      <ul class="price-features">
+        <li>Bulk pricing from 2000+</li>
+        <li>Multiple logo designs</li>
+        <li>Custom branded packaging</li>
+        <li>10-day production</li>
+        <li>Dedicated account manager</li>
+      </ul>
+      <a href="#order" class="price-cta">Get a Quote</a>
+    </div>
+  </div>
+  <div class="pricing-notice">
+    <div class="notice-item">
+      <div class="notice-icon">📦</div>
+      <div class="notice-text"><strong>Minimum Order:</strong> 100 pieces per run</div>
+    </div>
+    <div class="notice-item">
+      <div class="notice-icon">📅</div>
+      <div class="notice-text"><strong>Lead Time:</strong> 10 business days from artwork approval</div>
+    </div>
+    <div class="notice-item">
+      <div class="notice-icon">🚚</div>
+      <div class="notice-text"><strong>Delivery:</strong> Australia-wide shipping available</div>
+    </div>
+    <div class="notice-item">
+      <div class="notice-icon">📞</div>
+      <div class="notice-text"><strong>Custom quotes</strong> for larger orders — contact us</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="section-label">Why Choose Us</div>
+  <h2>Made for <span>Brands</span><br>That Mean Business</h2>
+  <div class="why-grid">
+    <div class="why-points">
+      <div class="why-point">
+        <div class="why-icon">🎯</div>
+        <h4>Precision Press</h4>
+        <p>Every disc is pressed with precision tooling to ensure your logo is crisp, clear, and consistent across every unit.</p>
+      </div>
+      <div class="why-point">
+        <div class="why-icon">🧇</div>
+        <h4>Premium Batter</h4>
+        <p>Light, crispy, and delicious. Our batter recipe is designed to hold fine logo details without sacrificing flavour.</p>
+      </div>
+      <div class="why-point">
+        <div class="why-icon">🏭</div>
+        <h4>Local Production</h4>
+        <p>Proudly Australian-made. Every order is produced locally to ensure freshness and quality control.</p>
+      </div>
+      <div class="why-point">
+        <div class="why-icon">⚡</div>
+        <h4>Fast Turnaround</h4>
+        <p>10 business days from artwork approval to dispatch. Rush orders available on request.</p>
+      </div>
+      <div class="why-point">
+        <div class="why-icon">📐</div>
+        <h4>Any Logo Works</h4>
+        <p>Simple icons, wordmarks, detailed crests — our design team will adapt your artwork for optimal disc embossing.</p>
+      </div>
+      <div class="why-point">
+        <div class="why-icon">🤝</div>
+        <h4>Wholesale Friendly</h4>
+        <p>Dedicated trade pricing, account managers, and flexible invoicing for hospitality and retail partners.</p>
+      </div>
+    </div>
+    <div class="why-visual">
+      <div class="waffle-grid-display">
+        <div class="waffle-mini">☕</div>
+        <div class="waffle-mini">🏨</div>
+        <div class="waffle-mini">🎂</div>
+        <div class="waffle-mini">🍦</div>
+        <div class="waffle-mini">🎪</div>
+        <div class="waffle-mini">🛍️</div>
+      </div>
+      <p style="text-align:center; margin-top: 24px; font-size: 14px; color: var(--mid); font-style: italic;">
+        Perfect for cafés, hotels, bakeries, ice cream shops, events & more
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="order" id="order">
+  <div class="section-label">Get Started</div>
+  <h2>Request <span>a Quote</span></h2>
+  <div class="order-grid">
+    <div class="order-info">
+      <p>Ready to put your brand on every waffle? Fill in the form and we'll get back to you with a full quote within 24 hours. Please note minimum order is 100 pieces with 10 business days lead time.</p>
+      <div class="info-items">
+        <div class="info-item">
+          <div class="info-item-icon">📦</div>
+          <div class="info-item-text">
+            <h4>Minimum Order</h4>
+            <p>100 pieces per run. No exceptions — this ensures consistent quality across your batch.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon">🗓️</div>
+          <div class="info-item-text">
+            <h4>10-Day Lead Time</h4>
+            <p>Production begins after artwork approval. Planning an event? Order early!</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon">💼</div>
+          <div class="info-item-text">
+            <h4>Wholesale Accounts</h4>
+            <p>Ongoing supply agreements available. Ask about our trade account program.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon">📧</div>
+          <div class="info-item-text">
+            <h4>Contact Us</h4>
+            <p>hello@waffledisk.com.au<br>1300 XXX XXX</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="order-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Jane">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Smith">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Business Name</label>
+          <input type="text" placeholder="Your Café or Company">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="jane@yourbusiness.com.au">
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="+61 4XX XXX XXX">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Order Type</label>
+            <select>
+              <option>Retail (100–499 pcs)</option>
+              <option>Business (500–1999 pcs)</option>
+              <option>Wholesale (2000+ pcs)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Quantity</label>
+            <input type="number" placeholder="e.g. 500" min="100">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Upload Your Logo (optional)</label>
+          <input type="file" class="file-upload-input" accept="image/*,.ai,.svg,.pdf">
+        </div>
+        <div class="form-group">
+          <label>Message / Special Requirements</label>
+          <textarea placeholder="Tell us about your branding, packaging needs, event date, or any other details..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="handleSubmit(event)">SEND QUOTE REQUEST →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="nav-logo">Waffle<span>Disk</span> Co.</span>
+      <p>Australia's premier custom-branded waffle disc producer. Turning your logo into an edible experience since day one.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#demo">Try the Demo</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#order">Get a Quote</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">hello@waffledisk.com.au</a></li>
+        <li><a href="#">1300 XXX XXX</a></li>
+        <li><a href="#">Mon–Fri, 9am–5pm AEST</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Waffle Disk Co. All rights reserved.</p>
+    <p>ABN XX XXX XXX XXX</p>
+  </div>
+</footer>
+
+<script>
+// ── DEMO: Logo on Waffle Canvas ──────────────────────────────────────
+const uploadZone = document.getElementById('uploadZone');
+const logoUpload = document.getElementById('logoUpload');
+const demoResult = document.getElementById('demoResult');
+const demoLoading = document.getElementById('demoLoading');
+const originalCanvas = document.getElementById('originalCanvas');
+const waffleCanvas = document.getElementById('waffleCanvas');
+
+// drag and drop
+uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+uploadZone.addEventListener('drop', e => {
+  e.preventDefault(); uploadZone.classList.remove('dragover');
+  if (e.dataTransfer.files[0]) processFile(e.dataTransfer.files[0]);
+});
+logoUpload.addEventListener('change', e => { if (e.target.files[0]) processFile(e.target.files[0]); });
+
+function processFile(file) {
+  if (!file.type.startsWith('image/')) { alert('Please upload an image file.'); return; }
+  demoLoading.classList.add('visible');
+  demoResult.classList.remove('visible');
+
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      setTimeout(() => {
+        drawOriginal(img);
+        drawWafflePreview(img);
+        demoLoading.classList.remove('visible');
+        demoResult.classList.add('visible');
+      }, 900);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function drawOriginal(img) {
+  const ctx = originalCanvas.getContext('2d');
+  const size = 400;
+  ctx.clearRect(0, 0, size, size);
+  // circular clip
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(size/2, size/2, size/2 - 8, 0, Math.PI*2);
+  ctx.fillStyle = '#f5f5f5';
+  ctx.fill();
+  ctx.clip();
+  // draw logo centered
+  const scale = Math.min((size-60)/img.width, (size-60)/img.height);
+  const w = img.width * scale, h = img.height * scale;
+  ctx.drawImage(img, (size-w)/2, (size-h)/2, w, h);
+  ctx.restore();
+  // rim
+  ctx.beginPath();
+  ctx.arc(size/2, size/2, size/2 - 8, 0, Math.PI*2);
+  ctx.strokeStyle = 'rgba(200,134,10,0.4)';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+}
+
+function drawWafflePreview(img) {
+  const ctx = waffleCanvas.getContext('2d');
+  const size = 400;
+  ctx.clearRect(0, 0, size, size);
+
+  // ── WAFFLE BASE — cream/natural colour ──
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(size/2, size/2, size/2 - 4, 0, Math.PI*2);
+  // cream base gradient — looks like a real golden waffle
+  const baseGrad = ctx.createRadialGradient(150, 130, 20, size/2, size/2, size/2);
+  baseGrad.addColorStop(0,   '#F8EDD0');  // bright cream highlight
+  baseGrad.addColorStop(0.4, '#EDD99A');  // warm golden cream
+  baseGrad.addColorStop(0.8, '#D9BF78');  // slightly toasted edge
+  baseGrad.addColorStop(1,   '#C8A850');  // golden brown rim
+  ctx.fillStyle = baseGrad;
+  ctx.fill();
+  ctx.clip();
+
+  // waffle grid — warm brown grooves on cream base
+  const spacing = 26;
+  // groove shadow lines
+  ctx.strokeStyle = 'rgba(120, 72, 15, 0.28)';
+  ctx.lineWidth = 2;
+  for (let x = spacing; x < size; x += spacing) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, size); ctx.stroke();
+  }
+  for (let y = spacing; y < size; y += spacing) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(size, y); ctx.stroke();
+  }
+  // ridge highlight lines (offset slightly)
+  ctx.strokeStyle = 'rgba(255, 248, 210, 0.55)';
+  ctx.lineWidth = 1;
+  for (let x = spacing - 2; x < size; x += spacing) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, size); ctx.stroke();
+  }
+  for (let y = spacing - 2; y < size; y += spacing) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(size, y); ctx.stroke();
+  }
+  ctx.restore();
+
+  // ── LOGO AREA — light warm brown circle behind logo ──
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(size/2, size/2, size/2 - 4, 0, Math.PI*2);
+  ctx.clip();
+  const logoAreaGrad = ctx.createRadialGradient(size/2, size/2, 10, size/2, size/2, size*0.3);
+  logoAreaGrad.addColorStop(0,   'rgba(190, 140, 70, 0.55)');  // light warm brown centre
+  logoAreaGrad.addColorStop(0.7, 'rgba(175, 120, 45, 0.45)');
+  logoAreaGrad.addColorStop(1,   'rgba(160, 100, 30, 0.0)');
+  ctx.beginPath();
+  ctx.arc(size/2, size/2, size*0.32, 0, Math.PI*2);
+  ctx.fillStyle = logoAreaGrad;
+  ctx.fill();
+  ctx.restore();
+
+  // ── LOGO — rendered in light brown tones, not dark ──
+  const offscreen = document.createElement('canvas');
+  offscreen.width = size; offscreen.height = size;
+  const off = offscreen.getContext('2d');
+
+  const logoSize = size * 0.56;
+  const lx = (size - logoSize) / 2, ly = (size - logoSize) / 2;
+  off.drawImage(img, lx, ly, logoSize, logoSize);
+
+  // convert to warm brown tones (not grayscale/black)
+  const imgData = off.getImageData(0, 0, size, size);
+  const d = imgData.data;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i+3] < 30) continue; // skip transparent
+    const gray = 0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2];
+    // remap to warm light brown range: bright areas → cream, dark areas → mid brown
+    const t = gray / 255; // 0=dark, 1=light
+    // light brown emboss: dark areas = #A06828, light areas = #D4AA70 (not black!)
+    d[i]   = Math.round(128 + t * (212 - 128)); // R: 128–212
+    d[i+1] = Math.round(82  + t * (168 - 82));  // G:  82–168
+    d[i+2] = Math.round(20  + t * (90  - 20));  // B:  20–90
+  }
+  off.putImageData(imgData, 0, 0);
+
+  // blend logo onto waffle
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(size/2, size/2, size/2 - 4, 0, Math.PI*2);
+  ctx.clip();
+
+  // pressed-in shadow layer
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.globalAlpha = 0.85;
+  ctx.drawImage(offscreen, 0, 0);
+
+  // very subtle highlight offset for emboss feel
+  ctx.globalCompositeOperation = 'screen';
+  ctx.globalAlpha = 0.08;
+  ctx.drawImage(offscreen, -1.5, -1.5);
+
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = 1;
+  ctx.restore();
+
+  // ── RIM — warm golden brown ──
+  ctx.beginPath();
+  ctx.arc(size/2, size/2, size/2 - 4, 0, Math.PI*2);
+  const rimGrad = ctx.createLinearGradient(0, 0, size, size);
+  rimGrad.addColorStop(0,   'rgba(185, 130, 45, 0.9)');
+  rimGrad.addColorStop(0.5, 'rgba(210, 165, 70, 0.6)');
+  rimGrad.addColorStop(1,   'rgba(175, 115, 35, 0.9)');
+  ctx.strokeStyle = rimGrad;
+  ctx.lineWidth = 8;
+  ctx.stroke();
+  // inner rim groove
+  ctx.beginPath();
+  ctx.arc(size/2, size/2, size/2 - 11, 0, Math.PI*2);
+  ctx.strokeStyle = 'rgba(120, 75, 15, 0.25)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // ── SHEEN — soft natural highlight ──
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(size/2, size/2, size/2 - 4, 0, Math.PI*2);
+  ctx.clip();
+  const sheen = ctx.createRadialGradient(155, 130, 5, 180, 160, 170);
+  sheen.addColorStop(0, 'rgba(255, 252, 235, 0.18)');
+  sheen.addColorStop(0.5, 'rgba(255, 245, 200, 0.06)');
+  sheen.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = sheen;
+  ctx.fill();
+  ctx.restore();
+}
+
+// ── FORM SUBMIT ──
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target;
+  btn.textContent = 'QUOTE SENT ✓';
+  btn.style.background = '#2C1A08';
+  setTimeout(() => {
+    btn.textContent = 'SEND QUOTE REQUEST →';
+    btn.style.background = '';
+  }, 3000);
+}
+</script>
+</body>
+</html>
